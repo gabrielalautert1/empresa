@@ -2,14 +2,14 @@
 package br.com.contmatic.empresa.model.util;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
+import static org.junit.Assert.assertThrows;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 
 public class ValidacaoPreenchimentoCamposUtilTest {
 
@@ -19,238 +19,164 @@ public class ValidacaoPreenchimentoCamposUtilTest {
 
     private static final String REGEX_CEP = "\\d{5}-?\\d{3}";
 
-    @Rule
-    public ExpectedException excecao = ExpectedException.none();
-
     @Test
     public void deve_aceitar_texto_preenchido() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio("Contmatic", "Nome"),
-                is("Contmatic"));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio("Contmatic", "Nome"), is("Contmatic"));
     }
 
     @Test
     public void nao_deve_aceitar_texto_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Nome' é de preenchimento obrigatório");
-
-        ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio(null, "Nome");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio(null, "Nome"));
+        assertThat(excecao.getMessage(), containsString("O campo 'Nome' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_texto_so_com_espacos() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Nome' é de preenchimento obrigatório");
-
-        ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio("   ", "Nome");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarTextoObrigatorio("   ", "Nome"));
+        assertThat(excecao.getMessage(), containsString("O campo 'Nome' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_nome_com_menos_de_3_caracteres() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Nome' deve ter entre 3 e 50 caracteres");
-
-        ValidacaoPreenchimentoCamposUtil.validarTamanho("Jo", "Nome", 3, 50);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarTamanho("Jo", "Nome", 3, 50));
+        assertThat(excecao.getMessage(), containsString("O campo 'Nome' deve ter entre 3 e 50 caracteres"));
     }
 
     @Test
     public void deve_aceitar_nome_com_tamanho_dentro_do_limite() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarTamanho("Contmatic", "Nome", 3, 50),
-                is("Contmatic"));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarTamanho("Contmatic", "Nome", 3, 50), is("Contmatic"));
     }
 
     @Test
     public void nao_deve_aceitar_nome_com_mais_de_50_caracteres() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Nome' deve ter entre 3 e 50 caracteres");
-
-        ValidacaoPreenchimentoCamposUtil.validarTamanho(
-                "A".repeat(51), "Nome", 3, 50);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarTamanho("A".repeat(51), "Nome", 3, 50));
+        assertThat(excecao.getMessage(), containsString("O campo 'Nome' deve ter entre 3 e 50 caracteres"));
     }
 
     @Test
     public void deve_aceitar_objeto_preenchido() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarObrigatorio(10, "Numero"),
-                is(10));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarObrigatorio(10, "Numero"), is(10));
     }
 
     @Test
     public void nao_deve_aceitar_objeto_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_OBRIGATORIO_NUMERO);
-
-        ValidacaoPreenchimentoCamposUtil.validarObrigatorio(null, "Numero");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarObrigatorio(null, "Numero"));
+        assertThat(excecao.getMessage(), containsString(MSG_OBRIGATORIO_NUMERO));
     }
 
     @Test
     public void deve_aceitar_numero_maior_que_zero() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(1, "Numero"),
-                is(1));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(1, "Numero"), is(1));
     }
 
     @Test
     public void nao_deve_aceitar_numero_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_OBRIGATORIO_NUMERO);
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(null, "Numero");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(null, "Numero"));
+        assertThat(excecao.getMessage(), containsString(MSG_OBRIGATORIO_NUMERO));
     }
 
     @Test
     public void nao_deve_aceitar_numero_zero() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_NUMERO_INVALIDO);
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(0, "Numero");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(0, "Numero"));
+        assertThat(excecao.getMessage(), containsString(MSG_NUMERO_INVALIDO));
     }
 
     @Test
     public void nao_deve_aceitar_numero_negativo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_NUMERO_INVALIDO);
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(-1, "Numero");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroPositivo(-1, "Numero"));
+        assertThat(excecao.getMessage(), containsString(MSG_NUMERO_INVALIDO));
     }
 
     @Test
     public void deve_aceitar_texto_no_formato_esperado() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarFormato("80010-000", REGEX_CEP, "CEP"),
-                is("80010-000"));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarFormato("80010-000", REGEX_CEP, "CEP"), is("80010-000"));
     }
 
     @Test
     public void nao_deve_aceitar_texto_fora_do_formato_esperado() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'CEP' está inválido. Confira o que foi digitado");
-
-        ValidacaoPreenchimentoCamposUtil.validarFormato("abc", REGEX_CEP, "CEP");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarFormato("abc", REGEX_CEP, "CEP"));
+        assertThat(excecao.getMessage(), containsString("O campo 'CEP' está inválido. Confira o que foi digitado"));
     }
 
     @Test
     public void nao_deve_aceitar_formato_com_texto_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'CEP' é de preenchimento obrigatório");
-
-        ValidacaoPreenchimentoCamposUtil.validarFormato(null, REGEX_CEP, "CEP");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarFormato(null, REGEX_CEP, "CEP"));
+        assertThat(excecao.getMessage(), containsString("O campo 'CEP' é de preenchimento obrigatório"));
     }
 
     @Test
     public void deve_aceitar_data_de_hoje() {
         LocalDate hoje = LocalDate.now();
-
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(hoje, "Data"),
-                is(hoje));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(hoje, "Data"), is(hoje));
     }
 
     @Test
     public void nao_deve_aceitar_data_futura() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("Data");
-
-        ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(
-                LocalDate.now().plusDays(1), "Data");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(LocalDate.now().plusDays(1), "Data"));
+        assertThat(excecao.getMessage(), containsString("Data"));
     }
 
     @Test
     public void nao_deve_aceitar_data_nula() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(null, "Data");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarDataNaoFutura(null, "Data"));
     }
 
     @Test
     public void deve_aceitar_valor_maior_que_zero() {
         BigDecimal valor = new BigDecimal("10.00");
-
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(valor, "Valor"),
-                is(valor));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(valor, "Valor"), is(valor));
     }
 
     @Test
     public void nao_deve_aceitar_valor_zero() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(
-                BigDecimal.ZERO, "Valor");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(BigDecimal.ZERO, "Valor"));
     }
 
     @Test
     public void nao_deve_aceitar_valor_negativo() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(
-                new BigDecimal("-1.00"), "Valor");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(new BigDecimal("-1.00"), "Valor"));
     }
 
     @Test
     public void nao_deve_aceitar_valor_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(null, "Valor");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarValorMaiorQueZero(null, "Valor"));
     }
 
     @Test
     public void deve_aceitar_numero_dentro_do_intervalo() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(
-                        5, 1, 10, "Numero", "Número inválido"),
-                is(5));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(5, 1, 10, "Numero", "Número inválido"), is(5));
     }
 
     @Test
     public void nao_deve_aceitar_numero_menor_que_minimo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("Número inválido");
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(
-                0, 1, 10, "Numero", "Número inválido");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(0, 1, 10, "Numero", "Número inválido"));
+        assertThat(excecao.getMessage(), containsString("Número inválido"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_maior_que_maximo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("Número inválido");
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(
-                11, 1, 10, "Numero", "Número inválido");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(11, 1, 10, "Numero", "Número inválido"));
+        assertThat(excecao.getMessage(), containsString("Número inválido"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_entre_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(
-                null, 1, 10, "Numero", "Número inválido");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarNumeroEntre(null, 1, 10, "Numero", "Número inválido"));
     }
 
     @Test
     public void deve_aceitar_formato_com_mensagem_personalizada() {
-        assertThat(
-                ValidacaoPreenchimentoCamposUtil.validarFormato(
-                        "12345", "\\d{5}", "CEP", "CEP inválido"),
-                is("12345"));
+        assertThat(ValidacaoPreenchimentoCamposUtil.validarFormato("12345", "\\d{5}", "CEP", "CEP inválido"), is("12345"));
     }
 
     @Test
     public void nao_deve_aceitar_formato_invalido_com_mensagem_personalizada() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("CEP inválido");
-
-        ValidacaoPreenchimentoCamposUtil.validarFormato(
-                "abc", "\\d{5}", "CEP", "CEP inválido");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarFormato("abc", "\\d{5}", "CEP", "CEP inválido"));
+        assertThat(excecao.getMessage(), containsString("CEP inválido"));
     }
 
     @Test
     public void nao_deve_aceitar_formato_personalizado_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-
-        ValidacaoPreenchimentoCamposUtil.validarFormato(
-                null, "\\d{5}", "CEP", "CEP inválido");
+        assertThrows(IllegalArgumentException.class, () -> ValidacaoPreenchimentoCamposUtil.validarFormato(null, "\\d{5}", "CEP", "CEP inválido"));
     }
 }

@@ -1,15 +1,15 @@
+
 package br.com.contmatic.empresa.model;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertThrows;
 
 import java.time.LocalDateTime;
 
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 
 public class TelefoneTest {
 
@@ -20,9 +20,6 @@ public class TelefoneTest {
     private static final LocalDateTime DATA_HORA_CRIACAO = LocalDateTime.of(2025, 1, 2, 3, 0);
 
     private static final String USUARIO_CRIACAO = "gabrielaLautert";
-
-    @Rule
-    public ExpectedException excecao = ExpectedException.none();
 
     private Telefone telefone;
 
@@ -44,78 +41,61 @@ public class TelefoneTest {
 
     @Test
     public void nao_deve_aceitar_ddd_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'DDD' é de preenchimento obrigatório");
-
-        telefone.setDdd(null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setDdd(null));
+        assertThat(excecao.getMessage(), is("O campo 'DDD' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_ddd_menor_que_11() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'DDD' deve ser um número entre 11 e 99");
-
-        telefone.setDdd(10);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setDdd(10));
+        assertThat(excecao.getMessage(), is("O campo 'DDD' deve ser um número entre 11 e 99"));
     }
 
     @Test
     public void nao_deve_aceitar_ddd_maior_que_99() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'DDD' deve ser um número entre 11 e 99");
-
-        telefone.setDdd(100);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setDdd(100));
+        assertThat(excecao.getMessage(), is("O campo 'DDD' deve ser um número entre 11 e 99"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Número' é de preenchimento obrigatório");
-
-        telefone.setNumero(null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setNumero(null));
+        assertThat(excecao.getMessage(), is("O campo 'Número' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_com_letras() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Número' deve ter 8 ou 9 números");
-
-        telefone.setNumero("99999ABCD");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setNumero("99999ABCD"));
+        assertThat(excecao.getMessage(), is("O campo 'Número' deve ter 8 ou 9 números"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_com_menos_de_8_digitos() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Número' deve ter 8 ou 9 números");
-
-        telefone.setNumero("1234567");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setNumero("1234567"));
+        assertThat(excecao.getMessage(), is("O campo 'Número' deve ter 8 ou 9 números"));
     }
 
     @Test
     public void nao_deve_aceitar_numero_com_mais_de_9_digitos() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Número' deve ter 8 ou 9 números");
-
-        telefone.setNumero("1234567890");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setNumero("1234567890"));
+        assertThat(excecao.getMessage(), is("O campo 'Número' deve ter 8 ou 9 números"));
     }
 
     @Test
     public void deve_alterar_ddd() {
         telefone.setDdd(11);
-
         assertThat(telefone.getDdd(), is(11));
     }
 
     @Test
     public void deve_alterar_numero() {
         telefone.setNumero("33334444");
-
         assertThat(telefone.getNumero(), is("33334444"));
     }
 
     @Test
     public void deve_ser_igual_a_si_mesmo() {
         Telefone mesmo = telefone;
-
         assertThat(telefone.equals(mesmo), is(true));
     }
 
@@ -142,7 +122,6 @@ public class TelefoneTest {
     @Test
     public void nao_deve_ser_igual_a_outro_tipo() {
         Object outroTipo = "texto";
-
         assertThat(telefone.equals(outroTipo), is(false));
     }
 
@@ -158,9 +137,7 @@ public class TelefoneTest {
 
     @Test
     public void nao_deve_aceitar_numero_vazio() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Número' deve ter 8 ou 9 números");
-
-        telefone.setNumero("");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> telefone.setNumero(""));
+        assertThat(excecao.getMessage(), is("O campo 'Número' deve ter 8 ou 9 números"));
     }
 }

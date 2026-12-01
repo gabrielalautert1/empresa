@@ -1,29 +1,26 @@
+
 package br.com.contmatic.empresa.model;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
+import static org.junit.Assert.assertThrows;
 
 import java.time.LocalDateTime;
 
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 
 public final class AuditoriaTest {
 
     private static final String USUARIO_CRIACAO = "gabriela.lautert";
-    
-    private static final LocalDateTime DATA_HORA_CRIACAO = LocalDateTime.of(2026, 10, 8, 14, 30);
-    
-    private static final String USUARIO_ALTERACAO = "gabriela.lautertt";
-    
-    private static final LocalDateTime DATA_HORA_ALTERACAO = LocalDateTime.of(2026, 10, 9, 9, 15);
 
-    @Rule
-    public ExpectedException excecao = ExpectedException.none();
+    private static final LocalDateTime DATA_HORA_CRIACAO = LocalDateTime.of(2026, 10, 8, 14, 30);
+
+    private static final String USUARIO_ALTERACAO = "gabriela.lautertt";
+
+    private static final LocalDateTime DATA_HORA_ALTERACAO = LocalDateTime.of(2026, 10, 9, 9, 15);
 
     private Auditoria auditoria;
 
@@ -42,23 +39,20 @@ public final class AuditoriaTest {
 
     @Test
     public void nao_deve_aceitar_usuario_de_criacao_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Usuário de criação' é de preenchimento obrigatório");
-        new Auditoria(null, DATA_HORA_CRIACAO);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> new Auditoria(null, DATA_HORA_CRIACAO));
+        assertThat(excecao.getMessage(), is("O campo 'Usuário de criação' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_usuario_de_criacao_com_menos_de_3_caracteres() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Usuário de criação' deve ter entre 3 e 50 caracteres");
-        new Auditoria("ab", DATA_HORA_CRIACAO);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> new Auditoria("ab", DATA_HORA_CRIACAO));
+        assertThat(excecao.getMessage(), is("O campo 'Usuário de criação' deve ter entre 3 e 50 caracteres"));
     }
 
     @Test
     public void nao_deve_aceitar_data_hora_de_criacao_nula() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Data e hora de criação' é de preenchimento obrigatório");
-        new Auditoria(USUARIO_CRIACAO, null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> new Auditoria(USUARIO_CRIACAO, null));
+        assertThat(excecao.getMessage(), is("O campo 'Data e hora de criação' é de preenchimento obrigatório"));
     }
 
     @Test
@@ -71,23 +65,20 @@ public final class AuditoriaTest {
 
     @Test
     public void nao_deve_aceitar_usuario_de_alteracao_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Usuário de alteração' é de preenchimento obrigatório");
-        auditoria.setUsuarioAlteracao(null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> auditoria.setUsuarioAlteracao(null));
+        assertThat(excecao.getMessage(), is("O campo 'Usuário de alteração' é de preenchimento obrigatório"));
     }
 
     @Test
     public void nao_deve_aceitar_usuario_de_alteracao_com_menos_de_3_caracteres() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Usuário de alteração' deve ter entre 3 e 50 caracteres");
-        auditoria.setUsuarioAlteracao("ab");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> auditoria.setUsuarioAlteracao("ab"));
+        assertThat(excecao.getMessage(), is("O campo 'Usuário de alteração' deve ter entre 3 e 50 caracteres"));
     }
 
     @Test
     public void nao_deve_aceitar_data_hora_de_alteracao_nula() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage("O campo 'Data e hora de alteração' é de preenchimento obrigatório");
-        auditoria.setDataHoraAlteracao(null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> auditoria.setDataHoraAlteracao(null));
+        assertThat(excecao.getMessage(), is("O campo 'Data e hora de alteração' é de preenchimento obrigatório"));
     }
 
     @Test

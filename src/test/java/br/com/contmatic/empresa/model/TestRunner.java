@@ -1,3 +1,4 @@
+
 package br.com.contmatic.empresa.model;
 
 import java.util.logging.Level;
@@ -34,6 +35,10 @@ public final class TestRunner {
                 TelefoneTest.class,
                 EmpresaTest.class);
 
+        registrarResultado(resultado);
+    }
+
+    static void registrarResultado(Result resultado) {
         for (Failure falha : resultado.getFailures()) {
             LOGGER.log(Level.SEVERE, "Falha: {0}", falha);
         }

@@ -14,7 +14,7 @@ public final class ValidacaoConstantes {
     
     public static final String MSG_VALOR_INVALIDO = "O campo '%s' deve ser um valor maior que zero";
     
-    public static final String MENSAGEM_TELEFONE_OBRIGATORIO = "O campo 'Telefone' é de preenchimento obrigatório";
+    public static final String MENSAGEM_TELEFONE_OBRIGATORIO = "Telefone";
 
     private ValidacaoConstantes() {
     }

@@ -1,20 +1,17 @@
+
 package br.com.contmatic.empresa.model.util;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.junit.Assert.assertThrows;
 
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 
 public class CnpjUtilTest {
 
     private static final String MSG_OBRIGATORIO = "O campo 'CNPJ' é de preenchimento obrigatório";
 
     private static final String MSG_CNPJ_INVALIDO = "O campo 'CNPJ' está inválido. Confira os números digitados";
-
-    @Rule
-    public ExpectedException excecao = ExpectedException.none();
 
     @Test
     public void deve_aceitar_cnpj_valido_somente_com_numeros() {
@@ -38,41 +35,31 @@ public class CnpjUtilTest {
 
     @Test
     public void nao_deve_aceitar_cnpj_nulo() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_OBRIGATORIO);
-
-        CnpjUtil.validar(null);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CnpjUtil.validar(null));
+       assertThat(excecao.getMessage(), is(MSG_OBRIGATORIO));
     }
 
     @Test
     public void nao_deve_aceitar_cnpj_em_branco() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_OBRIGATORIO);
-
-        CnpjUtil.validar("   ");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CnpjUtil.validar("   "));
+        assertThat(excecao.getMessage(), is(MSG_OBRIGATORIO));
     }
 
     @Test
     public void nao_deve_aceitar_cnpj_com_formato_invalido() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_CNPJ_INVALIDO);
-
-        CnpjUtil.validar("123");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CnpjUtil.validar("123"));
+        assertThat(excecao.getMessage(), is(MSG_CNPJ_INVALIDO));
     }
 
     @Test
     public void nao_deve_aceitar_cnpj_com_todos_os_digitos_iguais() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_CNPJ_INVALIDO);
-
-        CnpjUtil.validar("11111111111111");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CnpjUtil.validar("11111111111111"));
+        assertThat(excecao.getMessage(), is(MSG_CNPJ_INVALIDO));
     }
 
     @Test
     public void nao_deve_aceitar_cnpj_com_digitos_verificadores_incorretos() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_CNPJ_INVALIDO);
-
-        CnpjUtil.validar("11222333000180");
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CnpjUtil.validar("11222333000180"));
+        assertThat(excecao.getMessage(), is(MSG_CNPJ_INVALIDO));
     }
 }

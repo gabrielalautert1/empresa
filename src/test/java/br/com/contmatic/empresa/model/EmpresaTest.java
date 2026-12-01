@@ -3,7 +3,7 @@ package br.com.contmatic.empresa.model;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertThrows;
 
 import java.math.BigDecimal;
@@ -64,12 +64,14 @@ public class EmpresaTest {
 
     @Test
     public void nao_deve_aceitar_cnpj_invalido() {
-        assertThrows(IllegalArgumentException.class, () -> new Empresa("123", RAZAO_SOCIAL, DATA_ABERTURA, CAPITAL_SOCIAL, DATA_HORA_CRIACAO, USUARIO_CRIACAO));
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> new Empresa("123", RAZAO_SOCIAL, DATA_ABERTURA, CAPITAL_SOCIAL, DATA_HORA_CRIACAO, USUARIO_CRIACAO));
+        assertThat(excecao.getMessage(), is("O campo 'CNPJ' está inválido. Confira os números digitados"));
     }
 
     @Test
     public void nao_deve_aceitar_cnpj_nulo() {
-        assertThrows(IllegalArgumentException.class, () -> new Empresa(null, RAZAO_SOCIAL, DATA_ABERTURA, CAPITAL_SOCIAL, DATA_HORA_CRIACAO, USUARIO_CRIACAO));
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> new Empresa(null, RAZAO_SOCIAL, DATA_ABERTURA, CAPITAL_SOCIAL, DATA_HORA_CRIACAO, USUARIO_CRIACAO));
+        assertThat(excecao.getMessage(), is("O campo 'CNPJ' é de preenchimento obrigatório"));
     }
 
     @Test

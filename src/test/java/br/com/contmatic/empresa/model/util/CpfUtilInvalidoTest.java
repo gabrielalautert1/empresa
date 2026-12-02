@@ -1,10 +1,13 @@
-package br.com.contmatic.model.util;
+
+package br.com.contmatic.empresa.model.util;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.junit.Assert.assertThrows;
 
 import java.util.List;
 
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.ExpectedException;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameters;
@@ -13,9 +16,6 @@ import org.junit.runners.Parameterized.Parameters;
 public class CpfUtilInvalidoTest {
 
     private static final String MSG_INVALIDO = "O campo 'CPF' está inválido. Confira os números digitados";
-
-    @Rule
-    public ExpectedException excecao = ExpectedException.none();
 
     private final String cpf;
 
@@ -30,8 +30,8 @@ public class CpfUtilInvalidoTest {
 
     @Test
     public void nao_deve_aceitar_cpf_invalido() {
-        excecao.expect(IllegalArgumentException.class);
-        excecao.expectMessage(MSG_INVALIDO);
-        CpfUtil.validar(cpf);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> CpfUtil.validar(cpf));
+
+        assertThat(excecao.getMessage(), is(MSG_INVALIDO));
     }
 }
